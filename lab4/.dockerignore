@@ -1,0 +1,5 @@
+.venv
+.build
+data
+**/__pycache__
+*.pdf

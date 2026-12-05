@@ -1,0 +1,6 @@
+eccodes==2.44.0
+findlibs>=0.1.5,<1
+fastapi>=0.115,<1
+numpy>=2.2,<3
+pillow>=11,<13
+uvicorn>=0.34,<1

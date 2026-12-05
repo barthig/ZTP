@@ -1,0 +1,52 @@
+:root {
+    font: 16px/1.5 system-ui, sans-serif;
+    color: #172738;
+    background: #f5f7fa;
+    --accent: #135568;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.top {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px clamp(16px, 3vw, 40px);
+    background: #112737;
+    color: #fff;
+}
+h1 { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
+.top a { color: #d4ecf0; white-space: nowrap; }
+main { display: grid; grid-template-columns: minmax(265px, 320px) 1fr; min-height: calc(100dvh - 72px); }
+aside { padding: 24px; border-right: 1px solid #d7e0e6; }
+h2 { margin: 0 0 18px; font-size: 1.15rem; }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+label { display: block; margin: 14px 0 4px; font-size: .88rem; font-weight: 650; }
+select, button {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aebfc9;
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+button { margin-top: 12px; font-size: .85rem; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid #137c93; outline-offset: 2px; }
+input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); }
+#status { font-size: .88rem; color: #465c6d; }
+#map { min-height: 500px; background: #dce7eb; }
+.legend { padding: 14px; border: 1px solid #d7e0e6; border-radius: 7px; background: #fff; font-size: .85rem; }
+.legend strong { display: block; margin-bottom: 6px; }
+.gradient { height: 10px; border-radius: 4px; background: linear-gradient(90deg, #2b53a4, #2fadc1, #f4e480, #eb873e, #a9344a); }
+.legend-values { display: flex; justify-content: space-between; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.download { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 650; }
+[hidden] { display: none !important; }
+@media (max-width: 680px) {
+    main { grid-template-columns: 1fr; }
+    aside { border-right: 0; }
+    #map { min-height: 60dvh; }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jaka będzie pogoda?</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="/static/style.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script defer src="/static/map.js"></script>
+</head>
+<body>
+    <header class="top">
+        <h1>Jaka będzie pogoda?</h1>
+        <a href="/docs">Dokumentacja API</a>
+    </header>
+    <main>
+        <aside aria-label="Wybór prognozy">
+            <h2>Pole prognostyczne</h2>
+            <fieldset id="filters" disabled>
+                <label for="model">Model</label>
+                <select id="model"></select>
+                <label for="run">Start prognozy (UTC)</label>
+                <select id="run"></select>
+                <label for="valid">Termin prognozy (UTC)</label>
+                <select id="valid"></select>
+                <label for="parameter">Parametr i poziom</label>
+                <select id="parameter"></select>
+                <label for="product">Człon lub statystyka</label>
+                <select id="product"></select>
+                <label for="opacity">Przezroczystość warstwy</label>
+                <input id="opacity" type="range" min="0" max="100" value="35">
+                <button id="viewport" type="button">Pokaż prognozę w widoku mapy</button>
+            </fieldset>
+            <p id="status" role="status">Wczytywanie katalogu prognoz…</p>
+            <div class="legend" id="legend" hidden>
+                <strong>Skala<span id="unit"></span></strong>
+                <div class="gradient"></div>
+                <div class="legend-values"><span id="min"></span><span id="mid"></span><span id="max"></span></div>
+            </div>
+            <a class="download" id="png" download="prognoza.png" hidden>Pobierz PNG</a>
+        </aside>
+        <section id="map" aria-label="Mapa prognozy"></section>
+    </main>
+</body>
+</html>
