@@ -110,5 +110,5 @@ def create_app(database_url: str, product_api_url: str) -> FastAPI:
 
 app = create_app(
     os.environ.get("DATABASE_URL", "postgresql://shop:shop@localhost:5432/shop"),
-    os.environ.get("PRODUCT_API_URL", "http://127.0.0.1:3000/api/v1/products"),
+    os.environ.get("PRODUCT_API_URL", "http://products:8000/api/v1/products"),
 )

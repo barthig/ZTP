@@ -1,10 +1,10 @@
 # ZTP — laboratorium 3 · Koszyk i zamówienia
 
-Projekt realizuje wymagania programistyczne na 4,0 z [instrukcji do laboratorium](ZTP%20-%20Lab%203.pdf). Dodatkowy punkt wymaga 15-minutowej prezentacji oraz wcześniejszej akceptacji tematu u prowadzącego. Gotowe materiały są w pliku [Prezentacja.pptx](Prezentacja.pptx), z przebiegiem i poleceniami w notatkach dla prezentującego. Lista wymagań i stan realizacji znajdują się w [TODO.md](TODO.md).
+Projekt obsługuje koszyki, rezerwacje i zamówienia. [Prezentacja](Prezentacja.pptx) zawiera notatki z poleceniami do demonstracji.
 
 ## Uruchomienie
 
-Wymagany Docker Desktop z uruchomionym silnikiem kontenerów Linux. Polecenia wykonuj w folderze `lab3`. Compose buduje także rzeczywisty serwis produktowy z sąsiedniego folderu `lab1`. Jednorazowy proces `seed-products` ładuje przykładowe produkty do osobnego wolumenu katalogu.
+Uruchom Docker Desktop z silnikiem kontenerów Linux. W folderze `lab3` wykonaj poniższe polecenia. Compose uruchamia dwie instancje API, serwis produktów, proces obsługi zamówień i bazę PostgreSQL.
 
 ```powershell
 docker compose up --build -d --wait
@@ -13,9 +13,9 @@ docker compose ps -a
 
 - Swagger UI pierwszej instancji działa pod <http://127.0.0.1:8030/docs>.
 - Swagger UI drugiej instancji działa pod <http://127.0.0.1:8031/docs>.
-- Aby użyć własnego katalogu zgodnego z Lab 1, ustaw `PRODUCT_API_URL` na adres listy produktów osiągalny **z kontenera**. Przykład dla usługi na hoście to `http://host.docker.internal:3000/api/v1/products`.
+- Serwis `products` uruchamia własną aplikację FastAPI z pliku [catalog.py](catalog.py). Udostępnia stały katalog dziewięciu produktów przez HTTP wewnątrz sieci Compose. Koszyk pobiera dane przez `GET http://products:8000/api/v1/products/{id}`. Produkt 6 ma zerowy stan magazynowy.
 - Porty hosta można zmienić zmiennymi `LAB3_PORT` i `LAB3_REPLICA_PORT`.
-- Polecenie `docker compose down` zatrzymuje usługi. PostgreSQL i katalog zachowują dane w wolumenach.
+- Polecenie `docker compose down` zatrzymuje usługi. Dane koszyków i zamówień pozostają w wolumenie PostgreSQL.
 
 ## Przepływ zakupowy
 
@@ -53,7 +53,7 @@ Komendy i zapytania mają odrębne przypadki użycia i modele persystencji, wsp�
 | Koszyk | Jedna transakcja na dodanie, zdjęcie blokady i finalizację. Proste wygaśnięcie dzięki powiązaniu z koszykiem. Dotychczasowe API katalogu pozostaje zgodne. | Blokada obejmuje konsumentów tej samej domeny koszyka. Inny kanał sprzedaży wymagający wspólnego stanu musiałby korzystać z tego mechanizmu. |
 | Produkty | Jedno źródło dostępności i stanu dla wielu kanałów. Rezerwacje można atomowo powiązać ze zmianą stanu magazynowego. | Potrzebne nowe operacje HTTP w katalogu, obsługa ponowień i uzgadnianie stanu w przypadku awarii między zapisem koszyka a zapisem rezerwacji. |
 
-Wybrano domenę koszyka, ponieważ wszystkie rezerwacje w tym zadaniu przechodzą przez jej repliki, a wymagane API produktowe z Lab 1 daje odczyt katalogu przez HTTP. Stan `quantity` z katalogu służy do odrzucenia produktów niedostępnych w chwili dodania.
+Wybrano domenę koszyka, ponieważ wszystkie rezerwacje w tym zadaniu przechodzą przez jej repliki, a osobny serwis produktów udostępnia katalog tylko do odczytu przez HTTP. Stan `quantity` z katalogu służy do odrzucenia produktów niedostępnych w chwili dodania.
 
 ## Testy i pokaz techniczny
 

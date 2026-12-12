@@ -15,19 +15,13 @@ services:
       retries: 30
 
   products:
-    build: ../lab1
-    volumes:
-      - catalog-data:/var/www/html/data
-
-  seed-products:
-    build: ../lab1
-    user: www-data
-    command: [php, scripts/seed.php]
-    volumes:
-      - catalog-data:/var/www/html/data
-    depends_on:
-      products:
-        condition: service_healthy
+    build: .
+    command: [uvicorn, catalog:app, --host, 0.0.0.0, --port, "8000"]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://localhost:8000/api/v1/products', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
 
   api: &api
     build: .
@@ -35,12 +29,12 @@ services:
       - "127.0.0.1:${LAB3_PORT:-8030}:8000"
     environment: &shop-environment
       DATABASE_URL: postgresql://shop:shop@db:5432/shop
-      PRODUCT_API_URL: ${PRODUCT_API_URL:-http://products/api/v1/products}
+      PRODUCT_API_URL: http://products:8000/api/v1/products
     depends_on:
       db:
         condition: service_healthy
-      seed-products:
-        condition: service_completed_successfully
+      products:
+        condition: service_healthy
     healthcheck:
       test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=2).close()"]
       interval: 3s
@@ -63,5 +57,4 @@ services:
 
 volumes:
   shop-data:
-  catalog-data:
 

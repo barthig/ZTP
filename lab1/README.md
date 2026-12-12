@@ -228,15 +228,4 @@ tests/
 
 Kontrolery nie wykonują SQL. Serwisy zależą od interfejsów `ProductStore` i `PhraseStore`, a implementacje repozytoriów otrzymują w konstruktorze. Reguły walidacji są wspólne dla tworzenia i edycji. Zapytania SQL używają parametrów PDO; unikalność dodatkowo chroni baza. Historię tworzą wyzwalacze w warstwie danych: zapis produktu i wpisu historii stanowią jedną atomową operację SQLite. Odrzucona walidacja nie zmienia produktu ani jego historii. Wszystkie pliki PHP używają `strict_types=1`.
 
-## Powiązanie z wymaganiami PDF
 
-| Wymaganie | Realizacja |
-|---|---|
-| CRUD i baza danych, 3,0 | Kontrolery produktów, ProductService, ProductRepository, SQLite |
-| Dynamiczna lista fraz, +0,5 | Endpointy forbidden-phrases, PhraseService i tabela forbidden_phrases |
-| N-Layer, +0,5 | Oddzielne katalogi http, services, domain i data |
-| Historia w warstwie danych, +0,5 | Tabela product_history, wyzwalacze SQL i endpoint historii |
-| Testy integracyjne, +0,5 | 67 testów rzeczywistych żądań HTTP, obejmujących wymagania domenowe |
-| Obsługa błędów i konwencje HTTP | Błędy z nazwami pól, statusy, Location, Allow i ścieżki /api/v1 |
-
-BDD jest omówione w części teoretycznej PDF; w tabeli ocen wymagane są testy integracyjne. Testy mają prosty runner PHP, a scenariusze zachowania opisują w nazwach i asercjach. Osobny framework Gherkin nie jest potrzebny do uruchomienia rozwiązania.

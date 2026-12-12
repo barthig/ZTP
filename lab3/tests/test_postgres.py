@@ -22,7 +22,7 @@ def system():
     admin_url = os.environ.get("TEST_DATABASE_URL")
     if not admin_url:
         pytest.skip("Set TEST_DATABASE_URL for PostgreSQL integration")
-    catalog = os.environ.get("PRODUCT_API_URL", "http://products/api/v1/products")
+    catalog = os.environ.get("PRODUCT_API_URL", "http://products:8000/api/v1/products")
     name = "test_lab3_" + uuid4().hex
     with psycopg.connect(admin_url, autocommit=True) as admin:
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))

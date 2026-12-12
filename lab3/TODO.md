@@ -5,7 +5,7 @@
 ## 3,0 — koszyk i CQRS
 
 - [x] Utworzyć koszyk, dodawać i usuwać produkty, pokazywać zawartość oraz łączną wartość, finalizować z nadaniem identyfikatora zamówienia.
-- [x] Rozdzielić komendy i zapytania. Pobierać dane produktu z istniejącego API `lab1` przez HTTP.
+- [x] Rozdzielić komendy i zapytania. Pobierać dane produktu z własnego serwisu `products` przez HTTP.
 - [x] Identyfikować użytkownika po unikalnym identyfikatorze i izolować dostęp do koszyków, zamówień oraz powiadomień.
 - [x] Uruchamiać wiele instancji API ze wspólnym PostgreSQL. Udokumentować w kodzie transakcyjne blokowanie koszyka przy równoczesnym dodawaniu i usuwaniu.
 
@@ -39,6 +39,6 @@
 
 ## Weryfikacja
 
-- 8 testów zakończonych powodzeniem, w tym 5 testów integracyjnych na PostgreSQL z rzeczywistym katalogiem Lab 1. Testy potwierdzają odnowienie wszystkich rezerwacji po udanej zmianie tuż przed upływem terminu oraz brak odnowienia po odczycie lub odrzuconej operacji.
+- 8 testów zakończonych powodzeniem, w tym 5 testów integracyjnych na PostgreSQL z własnym katalogiem HTTP. Testy potwierdzają odnowienie wszystkich rezerwacji po udanej zmianie tuż przed upływem terminu oraz brak odnowienia po odczycie lub odrzuconej operacji.
 - Demo przez HTTP na dwóch kontenerach API potwierdziło izolację, równoczesne dodawanie i usuwanie, wyłączną rezerwację, ponowienie zatwierdzenia i powiadomienie.
 - W uruchomionym systemie potwierdzono automatyczne usunięcie wygasłego koszyka po ustawieniu terminu testowego w przeszłości. Po zatrzymaniu i ponownym uruchomieniu workera oczekujące zlecenie zostało podjęte i wygenerowało jedno powiadomienie.
